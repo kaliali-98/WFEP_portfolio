@@ -1,109 +1,154 @@
-import { Button } from "@/components/Button";
-import { SectionHeading } from "@/components/SectionHeading";
-import { services, site } from "@/lib/site";
+import styles from "./page.module.css";
 
 export default function HomePage() {
   return (
-    <>
-      <section className="relative overflow-hidden px-6 pb-20 pt-12 md:pb-28 md:pt-20">
-        <div
-          className="pointer-events-none absolute -right-32 top-0 h-[480px] w-[480px] rounded-full opacity-40 blur-3xl"
-          style={{
-            background:
-              "radial-gradient(circle, color-mix(in srgb, var(--color-accent) 35%, transparent), transparent 70%)",
-          }}
-        />
-        <div className="relative mx-auto max-w-6xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated px-4 py-1.5 text-xs font-medium text-ink-muted">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            Open for Q3 2026 engagements
-          </p>
-          <h1 className="mt-8 max-w-4xl font-display text-[2.75rem] font-semibold leading-[1.05] tracking-tight text-ink text-balance sm:text-5xl md:text-6xl lg:text-7xl">
-            {site.tagline}
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted md:text-xl">
-            I&apos;m {site.name}, a {site.title.toLowerCase()} in {site.location}. I
-            partner with product teams to turn research into interfaces people trust.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Button href="/projects">View work</Button>
-            <Button href="/about" variant="secondary">
-              About me
-            </Button>
+    <div className={styles.page}>
+      <div className={styles.container}>
+        <header className={styles.header}>
+          <div className={styles.avatarContainer}>
+            <img
+              className={styles.avatarImg}
+              src="/assets/usagi.png"
+              alt="Chiikawa Usagi icon"
+            />
           </div>
-          <dl className="mt-16 grid grid-cols-2 gap-8 border-t border-border pt-10 sm:grid-cols-4">
-            {[
-              { label: "Years in product", value: "8+" },
-              { label: "Shipped products", value: "24" },
-              { label: "Industries", value: "6" },
-              { label: "Based in", value: site.location },
-            ].map((stat) => (
-              <div key={stat.label}>
-                <dt className="text-xs uppercase tracking-[0.15em] text-ink-faint">
-                  {stat.label}
-                </dt>
-                <dd className="mt-2 font-display text-2xl font-semibold text-ink">
-                  {stat.value}
-                </dd>
+          <h1 className={styles.name}>LI JIAYU, Kalia</h1>
+          <div className={styles.quickContact}>
+            <span>
+              <strong>Phone:</strong>{" "}
+              <a href="tel:+85291234567" className={styles.quickLink}>
+                9123 4567
+              </a>
+            </span>
+            <span>|</span>
+            <span>
+              <strong>Email:</strong>{" "}
+              <a href="mailto:kalia@example.com" className={styles.quickLink}>
+                kalia@example.com
+              </a>
+            </span>
+          </div>
+        </header>
+
+        <section className={styles.section} id="education">
+          <h2 className={styles.sectionTitle}>EDUCATION 學歷</h2>
+
+          <div className={styles.card}>
+            <div className={styles.cardHeader}>
+              <div className={styles.cardTitle}>
+                Bachelor of Business Administration with Honours in Business
+                Management
               </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section className="border-y border-border bg-surface-elevated px-6 py-20 md:py-28">
-        <div className="mx-auto max-w-6xl">
-          <SectionHeading
-            eyebrow="Services"
-            title="How I help teams ship with confidence"
-            description="From discovery to polished UI—embedded with your squad or leading design workstreams."
-          />
-          <ul className="mt-14 grid gap-8 md:grid-cols-3">
-            {services.map((service, i) => (
-              <li
-                key={service.title}
-                className="rounded-2xl border border-border bg-surface p-8"
-              >
-                <span className="font-display text-sm font-semibold text-accent">
-                  0{i + 1}
-                </span>
-                <h3 className="mt-4 font-display text-xl font-semibold text-ink">
-                  {service.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                  {service.description}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="px-6 py-20 md:py-28">
-        <div className="mx-auto max-w-6xl rounded-3xl bg-ink px-8 py-14 text-surface md:px-14 md:py-20">
-          <div className="max-w-2xl">
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-surface/60">
-              Collaboration
-            </p>
-            <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight md:text-4xl">
-              Have a product challenge worth solving?
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-surface/75">
-              Tell me about your team, timeline, and users. I typically reply within
-              two business days.
-            </p>
-            <div className="mt-8">
-              <Button
-                href="/contact"
-                variant="secondary"
-                className="!bg-surface !text-ink hover:!bg-surface/90"
-              >
-                Start a conversation
-              </Button>
+              <div className={styles.cardDate}>2021</div>
+            </div>
+            <div className={styles.cardInstitution}>
+              Hong Kong Metropolitan University
             </div>
           </div>
-        </div>
-      </section>
-    </>
+
+          <div className={styles.card}>
+            <div className={styles.cardHeader}>
+              <div className={styles.cardTitle}>
+                Postgraduate Certificates / Modules
+              </div>
+              <div className={styles.cardDate}>2025</div>
+            </div>
+            <div className={styles.cardInstitution}>
+              The University of Hong Kong School of Professional and Continuing
+              Education (HKU SPACE)
+            </div>
+            <div className={styles.cardContent}>
+              <ul>
+                <li>
+                  Certificate for Module (Financial Technology and Artificial
+                  Intelligence)
+                </li>
+                <li>
+                  Certificate for Module (Big Data and Artificial Intelligence
+                  Marketing)
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.section} id="projects">
+          <h2 className={styles.sectionTitle}>AI PROJECT 人工智能項目</h2>
+
+          <div className={styles.card}>
+            <div className={styles.cardHeader}>
+              <div className={styles.cardTitle}>
+                「創科之旅 網安無慮」人工智能生成四格漫畫比賽
+              </div>
+              <div className={styles.cardDate}>2026</div>
+            </div>
+            <div className={styles.cardInstitution}>共建安全網絡 2026</div>
+            <p className={styles.paragraph}>
+              運用先進的人工智能生成工具進行圖像創作，以創新的四格漫畫形式向公眾傳達網絡安全訊息，將科技與創意完美結合。
+            </p>
+          </div>
+        </section>
+
+        <section className={styles.section} id="awards">
+          <h2 className={styles.sectionTitle}>AWARDS 榮譽與獎項</h2>
+          <div className={styles.card}>
+            <div className={styles.cardHeader}>
+              <div className={styles.cardTitle}>Hackathon - Design Thinking</div>
+              <div className={styles.cardDate}>2020 · First-Runner Up</div>
+            </div>
+            <p className={styles.paragraph}>
+              於黑客馬拉松競賽中展現出色的設計思維（Design
+              Thinking）能力，從使用者需求出發創新解難，最終榮獲亞軍。
+            </p>
+          </div>
+        </section>
+
+        <section className={styles.section} id="skills-languages">
+          <div className={styles.gridContainer}>
+            <div className={styles.infoBlock}>
+              <h3 className={styles.blockTitle}>SKILLS 專業技能</h3>
+              <div className={styles.tagContainer}>
+                <div className={styles.tag}>Python</div>
+                <div className={styles.tag}>JavaScript</div>
+                <div className={styles.tag}>HTML</div>
+                <div className={styles.tag}>GitHub</div>
+                <div className={styles.tag}>AI Tools</div>
+                <div className={styles.tag}>Design Tools</div>
+              </div>
+            </div>
+
+            <div className={styles.infoBlock}>
+              <h3 className={styles.blockTitle}>LANGUAGES 語言能力</h3>
+              <div className={styles.tagContainer}>
+                <div className={styles.tag}>Cantonese (廣東話)</div>
+                <div className={styles.tag}>English (英語)</div>
+                <div className={styles.tag}>Mandarin (普通話)</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.section} id="contact">
+          <h2 className={styles.sectionTitle}>CONTACT 與我聯絡</h2>
+          <div className={styles.socialLinks}>
+            {["FACEBOOK", "INSTAGRAM", "WECHAT", "WHATSAPP", "LINKEDIN"].map(
+              (item) => (
+                <a
+                  key={item}
+                  href="#"
+                  className={styles.socialItem}
+                  aria-label={item.toLowerCase()}
+                >
+                  <span className={styles.socialText}>{item}</span>
+                </a>
+              ),
+            )}
+          </div>
+          <div className={styles.copyright}>
+            &copy; 2026 LI JIAYU, Kalia. All Rights Reserved.
+          </div>
+        </section>
+      </div>
+    </div>
   );
 }
